@@ -1,0 +1,6 @@
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+amazon-ssm-agent.rpm
+.terraform.tfstate.lock.info
