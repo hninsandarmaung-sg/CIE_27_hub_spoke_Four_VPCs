@@ -6,14 +6,11 @@ This lab lets private EC2 instances in Singapore, Tokyo, and Ireland download fi
 
 This version uses the SSM Agent already installed on the Amazon Linux 2023 AMI. Terraform uploads the sample file and the agent RPM to separate buckets. You can test both downloads manually from an EC2 Session Manager shell.
 
-## Architecture
-![Architecture](image-1.png)
+##CIDR
+Singapore ->	ap-southeast-1 ->	10.10.1.0/24
+Tokyo	    ->  ap-northeast-1 ->	172.16.1.0/24
+Ireland	  ->  eu-west-1	     -> 192.168.1.0/24
 
-~~~mermaid
-
- ![flowchart TB](image.png)
-
-~~~
 
 An Ireland Session Manager shell uses the Ireland SSM endpoints in eu-west-1. A download started inside that shell uses the Ireland-assigned S3 endpoint in the Singapore hub and sends the S3 request to ap-southeast-1. Each hub endpoint’s security group allows TCP 443 from its assigned spoke CIDR. The endpoint policy and the EC2 role allow GetObject on the two designated objects.
 
@@ -134,3 +131,11 @@ For TargetNotConnected, check the Region, EC2 role, and local SSM endpoints. For
 ## Cleanup
 
 Lab resources can incur charges. When you are ready to remove the lab, review terraform plan -destroy from the same project folder and then run terraform destroy.
+
+
+## Verification screenshot
+File: Ses27_hub_spoke_ssmagent_interface_endpoint.docx
+
+
+## Exclidraw diagram
+File: hub-spoke-ssm-interface-endpoint.png
